@@ -1,0 +1,164 @@
+[
+  {
+    "reference_id": "CODATA-2022",
+    "title": "CODATA recommended values of the fundamental physical constants: 2022",
+    "authors": "Peter J. Mohr; David B. Newell; Barry N. Taylor; Eite Tiesinga",
+    "reference_type": "journal",
+    "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+    "notes": "2022 adjustment; volume 54, article 033105 (2025). Physical and radiation constant values.",
+    "year": 2025,
+    "doi": "10.1063/5.0279860",
+    "publisher": "Journal of Physical and Chemical Reference Data"
+  },
+  {
+    "reference_id": "NIST-GN",
+    "title": "Standard acceleration of gravity",
+    "authors": "National Institute of Standards and Technology",
+    "reference_type": "website",
+    "url": "https://physics.nist.gov/cgi-bin/cuu/Value?gn=",
+    "notes": ""
+  },
+  {
+    "reference_id": "IAU-2012-B2",
+    "title": "IAU 2012 Resolution B2: Re-definition of the astronomical unit of length",
+    "authors": "International Astronomical Union",
+    "reference_type": "official_publication",
+    "url": "https://www.iau.org/static/resolutions/IAU2012_English.pdf",
+    "notes": "",
+    "year": 2012
+  },
+  {
+    "reference_id": "IAU-2015",
+    "title": "IAU 2015 General Assembly resolutions",
+    "authors": "International Astronomical Union",
+    "reference_type": "official_publication",
+    "url": "https://www.iau.org/static/resolutions/IAU2015_English.pdf",
+    "notes": "Includes parsec definition in Resolution B2 explanatory footnote.",
+    "year": 2015
+  },
+  {
+    "reference_id": "IAU-2015-B3",
+    "title": "IAU 2015 Resolution B3: Recommended nominal conversion constants for selected solar and planetary properties",
+    "authors": "International Astronomical Union",
+    "reference_type": "official_publication",
+    "url": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf",
+    "notes": "",
+    "year": 2015
+  },
+  {
+    "reference_id": "JPL-ASTRO",
+    "title": "Astrodynamic Parameters",
+    "authors": "NASA Jet Propulsion Laboratory",
+    "reference_type": "website",
+    "url": "https://ssd.jpl.nasa.gov/astro_par.html",
+    "notes": "Day and Julian year definitions."
+  },
+  {
+    "reference_id": "NASA-MARS",
+    "title": "Mars Fact Sheet",
+    "authors": "NASA National Space Science Data Center",
+    "reference_type": "website",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "notes": "Mars and Earth volumetric mean radii."
+  },
+  {
+    "reference_id": "NASA-MOON",
+    "title": "Moon Fact Sheet",
+    "authors": "NASA National Space Science Data Center",
+    "reference_type": "website",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "notes": "Moon and Earth volumetric mean radii."
+  },
+  {
+    "reference_id": "OPENSTAX-PARALLAX",
+    "title": "Astronomy 2e, section 19.2: Surveying the Stars",
+    "authors": "OpenStax",
+    "reference_type": "book",
+    "url": "https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars",
+    "notes": ""
+  },
+  {
+    "reference_id": "SWIN-MAGNITUDE",
+    "title": "Absolute Magnitude",
+    "authors": "Swinburne University of Technology, COSMOS",
+    "reference_type": "website",
+    "url": "https://astronomy.swin.edu.au/cosmos/a/Absolute%2BMagnitude",
+    "notes": ""
+  },
+  {
+    "reference_id": "OPENSTAX-RADIATION",
+    "title": "Astronomy 2e, section 5.2: The Electromagnetic Spectrum",
+    "authors": "OpenStax",
+    "reference_type": "book",
+    "url": "https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum",
+    "notes": ""
+  },
+  {
+    "reference_id": "OPENSTAX-BRIGHTNESS",
+    "title": "Astronomy 2e, section 17.1: The Brightness of Stars",
+    "authors": "OpenStax",
+    "reference_type": "book",
+    "url": "https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars",
+    "notes": ""
+  },
+  {
+    "reference_id": "PYTHON-STATS",
+    "title": "statistics: Mathematical statistics functions",
+    "authors": "Python Software Foundation",
+    "reference_type": "technical_documentation",
+    "url": "https://docs.python.org/3/library/statistics.html",
+    "notes": ""
+  },
+  {
+    "reference_id": "R-QUANTILE",
+    "title": "Sample Quantiles",
+    "authors": "R Core Team",
+    "reference_type": "technical_documentation",
+    "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/help/quantile.html",
+    "notes": ""
+  },
+  {
+    "reference_id": "PYTHON-RANDOM",
+    "title": "random: Generate pseudo-random numbers",
+    "authors": "Python Software Foundation",
+    "reference_type": "technical_documentation",
+    "url": "https://docs.python.org/3/library/random.html",
+    "notes": ""
+  },
+  {
+    "reference_id": "BAILER-JONES-2015",
+    "title": "Estimating Distances from Parallaxes",
+    "authors": "Coryn A. L. Bailer-Jones",
+    "reference_type": "journal",
+    "url": "https://iopscience.iop.org/article/10.1086/683116",
+    "notes": "",
+    "year": 2015,
+    "doi": "10.1086/683116"
+  },
+  {
+    "reference_id": "WELFORD-1962",
+    "title": "Note on a Method for Calculating Corrected Sums of Squares and Products",
+    "authors": "B. P. Welford",
+    "reference_type": "journal",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/00401706.1962.10490022",
+    "notes": "",
+    "year": 1962,
+    "doi": "10.1080/00401706.1962.10490022"
+  },
+  {
+    "reference_id": "NIST-BOXPLOT",
+    "title": "Engineering Statistics Handbook: Box Plot",
+    "authors": "NIST/SEMATECH",
+    "reference_type": "website",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm",
+    "notes": ""
+  },
+  {
+    "reference_id": "NIST-OUTLIERS",
+    "title": "Engineering Statistics Handbook: Detection of Outliers",
+    "authors": "NIST/SEMATECH",
+    "reference_type": "website",
+    "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm",
+    "notes": ""
+  }
+]

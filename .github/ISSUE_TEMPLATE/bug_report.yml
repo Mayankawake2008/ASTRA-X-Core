@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible numerical or software problem
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproducible example
+      description: Include inputs, units and Python code.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual results
+      description: Include scientific references or equations when relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python, OS and package version or Git commit
+    validations:
+      required: true

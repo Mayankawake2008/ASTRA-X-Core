@@ -2,6 +2,8 @@
 
 import math
 
+from ._numerics import require_positive_result
+
 
 def _finite(value: float, name: str) -> float:
     """Validate a finite real numerical value."""
@@ -30,7 +32,7 @@ def parallax_distance(parallax_arcsec: float) -> float:
     """Calculate distance in parsecs from parallax."""
     parallax = _positive(parallax_arcsec, "Parallax")
 
-    return 1.0 / parallax
+    return require_positive_result(1.0 / parallax)
 
 
 def distance_modulus(distance_pc: float) -> float:
@@ -64,4 +66,4 @@ def distance_from_modulus(modulus: float) -> float:
     """Calculate distance in parsecs from distance modulus."""
     modulus = _finite(modulus, "Distance modulus")
 
-    return 10 ** ((modulus + 5) / 5)
+    return require_positive_result(10 ** ((modulus + 5) / 5))

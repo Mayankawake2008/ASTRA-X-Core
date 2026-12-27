@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the project and relevant scientific sources."
+title: "ASTRA-X Core"
+type: software
+authors:
+  - family-names: Awake
+    given-names: Mayank
+version: 0.1.0
+license: MIT

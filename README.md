@@ -1,68 +1,127 @@
 # ASTRA-X Core
 
+A lightweight Python toolkit for educational astronomy, exploratory scientific
+computing and reproducible numerical analysis.
 
+ASTRA-X Core started as a standalone scientific library derived from Mayank
+Awake's ASTRA-X educational project for COSMOTHON Junior 2026. It is intended
+for learners and contributors who want transparent calculations, explicit
+units, documented assumptions and small reproducible examples without
+requiring a large scientific framework.
 
-ASTRA-X Core is an open-source scientific computing
+**Status:** pre-alpha (0.1.0). Educational and exploratory use only. Not
+independently peer-reviewed, mission-planning software, or flight-certified.
 
-and educational astronomy toolkit currently under development.
+## Features
 
+| Module | Functionality |
+|---|---|
+| Constants | Physical constants and astronomical distance conventions |
+| Units | Dimension-checked scalar conversion between 30 supported symbols |
+| Astronomy | Parallax, magnitude, blackbody luminosity and irradiance |
+| Statistics | Descriptive statistics, percentiles, residuals and correlation |
+| Uncertainty | Seeded probability sampling and educational parallax propagation |
+| Validation | Numerical tolerances and 28 analytical consistency benchmarks |
+| Data quality | Missing-value, range and outlier assessment |
+| Datasets | Documented synthetic observations and CSV export |
+| Evidence and references | Subjective documentation rubric and reference metadata |
 
+## Install from source
 
-## Objectives
+Python 3.11 or later is required. The core package uses the Python standard
+library and has no mandatory third-party runtime dependencies.
 
+Clone or download the repository, open its root in a terminal, and run:
 
+```console
+python -m pip install .
+```
 
-- Scientific constants and unit conversions
+For development:
 
-- Educational astronomy calculations
+```console
+python -m pip install -e ".[dev]"
+```
 
-- Statistical analysis
+Use a virtual environment for development. On Windows, activate it with
+`.venv\Scripts\activate`; on macOS/Linux use `source .venv/bin/activate`
+after creating it with `python -m venv .venv`.
 
-- Scientific uncertainty analysis
+The package is not assumed to be published on PyPI.
 
-- Numerical validation
+## Quick start
 
-- Scientific evidence and reference management
+```python
+from astra_x_core.astronomy import parallax_distance, peak_wavelength
+from astra_x_core.constants import ASTRONOMICAL_UNIT, SOLAR_LUMINOSITY
+from astra_x_core.astronomy import observed_flux
 
-- Reproducible scientific computation
+print(parallax_distance(0.1))  # 10.0 parsecs
+print(peak_wavelength(5772) * 1e9)  # about 502 nm
+print(observed_flux(SOLAR_LUMINOSITY, ASTRONOMICAL_UNIT))  # about 1361 W/m^2
+```
 
+For reproducible use of the uncertainty estimator, explicitly set a seed:
 
+```python
+from astra_x_core.uncertainty import parallax_distance_uncertainty
 
-## Development Status
+result = parallax_distance_uncertainty(0.1, 0.001, 10000, seed=42)
+print(result["nominal_distance_pc"])
+print(result["lower_distance_pc"], result["upper_distance_pc"])
+```
 
+The interval describes the finite simulated draws under a simplified model;
+it is not a calibrated confidence interval for the true stellar distance.
 
+Run the examples from the repository root after installing the package:
 
-Pre-alpha — Version 0.1.0 under development.
+```console
+python examples/stellar_demo.py
+python examples/data_quality_demo.py
+```
 
+## Scientific methodology
 
+See [scientific methodology](docs/scientific_methodology.md) for equations,
+units, source mapping and limitations, and
+[scientific references](docs/scientific_references.json) for the
+machine-readable bibliography. The [API guide](docs/api.md) gives additional
+examples.
 
-## Scientific Scope
+The library uses approximate and nominal quantities where appropriate.
+Its benchmark results and test coverage are software verification, not
+independent observational validation. Built-in catalogues are synthetic.
+The evidence scores are subjective and not scientific certification.
 
+## Verification and maintenance
 
+```console
+python -m pytest
+python -m pytest tests --cov=astra_x_core --cov-report=term-missing -q
+python -m ruff check src tests automation examples
+python -m ruff format --check src tests automation examples
+```
 
-ASTRA-X Core is intended for educational and exploratory
+The project includes a local, approval-driven automation controller:
+[automation guide](docs/automation.md). Its review digest, backups,
+rollback and verification reports assist development; they do not sandbox
+untrusted Python code. GitHub Actions is configured to run verification on
+pushes and pull requests.
 
-scientific computation. It is not flight-certified software.
+## Contributing
 
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), the
+[scientific methodology](docs/scientific_methodology.md) and
+[code of conduct](CODE_OF_CONDUCT.md). Report reproducible problems or
+propose changes with clear units, examples and test cases.
+See [SECURITY.md](SECURITY.md) for reporting security issues.
 
+## License and citation
 
-## Author
+Licensed under the [MIT License](LICENSE). For citation metadata, see
+[CITATION.cff](CITATION.cff). Maintainer: Mayank Awake.
 
-
-
-Mayank Awake
-
-
-
-## Project Origin
-
-
-
-Derived from the ASTRA-X scientific software project
-
-developed for COSMOTHON Junior 2026.
-
-## Development automation
-
-See [local automation instructions](docs/automation.md) for reviewed changes,
-verification, backup and rollback.
+This is an independent educational project. References to NIST, IAU,
+NASA and other organizations identify scientific sources; they do not
+imply affiliation, approval, or endorsement.

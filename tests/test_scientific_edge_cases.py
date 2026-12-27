@@ -169,3 +169,23 @@ def test_expected_error_between_known_values():
     result = validate_result(math.pi, 3.14, relative_tolerance=0.001)
     assert result["passed"]
     assert result["allowed_error"] == pytest.approx(0.00314)
+
+
+@pytest.mark.parametrize(
+    ("function", "args"),
+    [
+        (parallax_distance, (5e-324,)),
+        (distance_from_modulus, (-2000,)),
+        (peak_wavelength, (5e-324,)),
+        (blackbody_surface_flux, (1e-100,)),
+        (stellar_luminosity, (1e-200, 5000)),
+        (observed_flux, (1, 1e-200)),
+    ],
+)
+def test_astronomy_rejects_nonrepresentable_positive_result(function, args):
+    with pytest.raises(OverflowError):
+        function(*args)
+
+
+def test_flux_sequential_division_preserves_representable_result():
+    assert observed_flux(1e-300, 1e-200) == pytest.approx(1e100 / (4 * math.pi))

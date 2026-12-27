@@ -1,0 +1,15 @@
+include LICENSE README.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md CITATION.cff
+recursive-include docs *.md *.json
+recursive-include examples *.py
+recursive-include tests *.py
+include automation/controller.py
+include automation/config/settings.json
+include automation/fixtures/verification_001.json
+recursive-include automation/engines *.py
+recursive-include automation/tests *.py
+prune automation/backups
+prune automation/reports
+prune automation/logs
+prune automation/state
+prune automation/instructions
+global-exclude *.py[cod]

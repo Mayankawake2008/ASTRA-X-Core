@@ -120,3 +120,9 @@ def test_convergence_checkpoints_agree_with_independent_statistics():
 def test_invalid_convergence(samples, checkpoints, error):
     with pytest.raises(error):
         convergence_analysis(samples, checkpoints)
+
+
+@pytest.mark.parametrize(("count", "error"), [(1, ValueError), (True, TypeError)])
+def test_distance_uncertainty_requires_a_valid_sample_count(count, error):
+    with pytest.raises(error):
+        parallax_distance_uncertainty(0.1, 0.001, count, seed=42)

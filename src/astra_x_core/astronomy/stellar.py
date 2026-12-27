@@ -4,6 +4,8 @@ import math
 
 from astra_x_core.constants import STEFAN_BOLTZMANN_CONSTANT
 
+from ._numerics import require_positive_result
+
 WIEN_DISPLACEMENT_CONSTANT = 2.897771955e-3
 
 
@@ -28,7 +30,9 @@ def stellar_luminosity(
     radius = _positive(radius_m, "Radius")
     temperature = _positive(temperature_k, "Temperature")
 
-    return 4 * math.pi * radius**2 * STEFAN_BOLTZMANN_CONSTANT * temperature**4
+    return require_positive_result(
+        4 * math.pi * radius**2 * STEFAN_BOLTZMANN_CONSTANT * temperature**4
+    )
 
 
 def observed_flux(
@@ -39,18 +43,19 @@ def observed_flux(
     luminosity = _positive(luminosity_w, "Luminosity")
     distance = _positive(distance_m, "Distance")
 
-    return luminosity / (4 * math.pi * distance**2)
+    # Sequential division avoids squaring an extremely small or large distance.
+    return require_positive_result((luminosity / distance) / (4 * math.pi) / distance)
 
 
 def peak_wavelength(temperature_k: float) -> float:
-    """Calculate blackbody peak wavelength in metres."""
+    """Calculate the peak of the per-wavelength blackbody spectrum in metres."""
     temperature = _positive(temperature_k, "Temperature")
 
-    return WIEN_DISPLACEMENT_CONSTANT / temperature
+    return require_positive_result(WIEN_DISPLACEMENT_CONSTANT / temperature)
 
 
 def blackbody_surface_flux(temperature_k: float) -> float:
     """Calculate ideal blackbody surface flux in W/m^2."""
     temperature = _positive(temperature_k, "Temperature")
 
-    return STEFAN_BOLTZMANN_CONSTANT * temperature**4
+    return require_positive_result(STEFAN_BOLTZMANN_CONSTANT * temperature**4)

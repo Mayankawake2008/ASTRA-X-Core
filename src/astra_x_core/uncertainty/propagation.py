@@ -19,7 +19,10 @@ def parallax_distance_uncertainty(
     """Estimate stellar distance uncertainty using Monte Carlo sampling.
 
     Assumes independent normally distributed parallax measurements
-    with relatively small fractional uncertainty.
+    with relatively small fractional uncertainty. The returned interval is
+    an empirical central interval of transformed samples, not a calibrated
+    confidence interval or Bayesian credible interval for the true distance.
+    At least two samples are required for the sample standard deviation.
     """
 
     if isinstance(parallax_arcsec, bool):
@@ -45,6 +48,11 @@ def parallax_distance_uncertainty(
 
     if not math.isfinite(interval) or not 0 < interval < 100:
         raise ValueError("Interval must be between 0 and 100.")
+
+    if isinstance(count, bool) or not isinstance(count, int):
+        raise TypeError("Sample count must be an integer.")
+    if count < 2:
+        raise ValueError("Distance uncertainty requires at least two samples.")
 
     parallaxes = normal_samples(
         parallax_arcsec,
