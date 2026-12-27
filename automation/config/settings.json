@@ -1,0 +1,54 @@
+
+{
+    "automation_name": "ASTRA-X Core Automation",
+    "automation_version": "1.0.0",
+    "project_name": "ASTRA-X Core",
+    "project_root": ".",
+    "security": {
+        "allow_arbitrary_commands": false,
+        "allow_external_file_access": false,
+        "allow_network_access": false,
+        "allow_file_deletion": false,
+        "allow_publication": false,
+        "require_change_approval": true,
+        "allowed_write_directories": [
+            "src/astra_x_core",
+            "tests",
+            "docs",
+            "examples"
+        ],
+        "protected_directories": [
+            ".git",
+            ".venv",
+            "automation"
+        ],
+        "allowed_file_extensions": [
+            ".py",
+            ".md",
+            ".json",
+            ".txt"
+        ],
+        "maximum_file_size_bytes": 1048576
+    },
+    "backup": {
+        "enabled": true,
+        "directory": "automation/backups",
+        "rollback_on_failure": true
+    },
+    "validation": {
+        "compile_source": true,
+        "run_pytest": true,
+        "run_ruff": true,
+        "run_benchmarks": true,
+        "measure_coverage": true,
+        "target_coverage_percent": 95,
+        "command_timeout_seconds": 300
+    },
+    "reporting": {
+        "directory": "automation/reports",
+        "format": "json",
+        "include_errors": true,
+        "include_test_results": true,
+        "include_modified_files": true
+    }
+}

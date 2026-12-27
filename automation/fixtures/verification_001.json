@@ -1,0 +1,22 @@
+
+{
+    "task_id": "verification_001",
+    "description": "Verify ASTRA-X Core project health",
+    "operations": [
+        {
+            "action": "run_tests"
+        },
+        {
+            "action": "run_lint"
+        },
+        {
+            "action": "run_benchmarks"
+        },
+        {
+            "action": "measure_coverage"
+        },
+        {
+            "action": "check_format"
+        }
+    ]
+}

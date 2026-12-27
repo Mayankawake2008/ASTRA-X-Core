@@ -1,0 +1,63 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Code quality caches
+.ruff_cache/
+.mypy_cache/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Documentation builds
+site/
+docs/_build/
+
+# Jupyter
+.ipynb_checkpoints/
+# Local automation data
+automation/backups/
+automation/reports/
+automation/logs/
+automation/state/
+automation/instructions/
+tests/automation_recovery_demo.txt
+tests/automation_recovery_demo.txt
