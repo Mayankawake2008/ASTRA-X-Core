@@ -1,16 +1,18 @@
 """Execute explicitly approved project verification commands."""
 
+import json
 import subprocess
 import sys
 import time
 
-from automation.engines.file_manager import PROJECT_ROOT
+from automation.engines.file_manager import CONFIG_PATH, PROJECT_ROOT
 
 APPROVED_COMMANDS = {
     "run_tests": (
         "-m",
         "pytest",
         "tests",
+        "automation/tests",
         "-q",
     ),
     "run_lint": (
@@ -19,6 +21,7 @@ APPROVED_COMMANDS = {
         "check",
         "src",
         "tests",
+        "automation",
     ),
     "check_format": (
         "-m",
@@ -26,13 +29,17 @@ APPROVED_COMMANDS = {
         "format",
         "src",
         "tests",
+        "automation",
         "--check",
     ),
     "measure_coverage": (
         "-m",
         "pytest",
         "tests",
+        "automation/tests",
         "--cov=astra_x_core",
+        "--cov=automation.engines",
+        "--cov=automation.controller",
         "--cov-report=term-missing",
     ),
     "run_benchmarks": (
@@ -72,6 +79,10 @@ def run_approved_command(
         *APPROVED_COMMANDS[action],
     ]
 
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
+    timeout = config["validation"]["command_timeout_seconds"]
+    if type(timeout) is not int or not 1 <= timeout <= 3600:
+        raise ValueError("Command timeout must be an integer from 1 to 3600.")
     start = time.monotonic()
 
     try:
@@ -83,7 +94,7 @@ def run_approved_command(
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=300,
+            timeout=timeout,
             check=False,
         )
 

@@ -4,7 +4,7 @@ import json
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from automation.engines.file_manager import PROJECT_ROOT
+from automation.engines.file_manager import PROJECT_ROOT, is_link
 
 REPORT_ROOT = PROJECT_ROOT / "automation" / "reports"
 
@@ -15,7 +15,7 @@ def save_report(report: dict) -> dict:
     if not isinstance(report, dict):
         raise TypeError("Report must be a dictionary.")
 
-    if REPORT_ROOT.is_symlink() or REPORT_ROOT.is_junction():
+    if is_link(REPORT_ROOT):
         raise ValueError("Linked report directories are prohibited.")
 
     REPORT_ROOT.mkdir(parents=True, exist_ok=True)
@@ -30,7 +30,7 @@ def save_report(report: dict) -> dict:
         "report_id": report_id,
         "generated_at": datetime.now(UTC).isoformat(),
         "automation_name": "ASTRA-X Core Automation",
-        "automation_version": "1.0.0",
+        "automation_version": "1.1.0",
         "report": report,
     }
 
@@ -69,7 +69,7 @@ def load_report(filename: str) -> dict:
 
     path = REPORT_ROOT / filename
 
-    if path.is_symlink() or not path.is_file():
+    if is_link(path) or not path.is_file():
         raise ValueError("Invalid report file.")
 
     if not path.resolve().is_relative_to(REPORT_ROOT.resolve()):

@@ -1,8 +1,9 @@
 """Restricted project file management."""
 
 import json
-import os
-from pathlib import Path
+import re
+import stat
+from pathlib import Path, PureWindowsPath
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = PROJECT_ROOT / "automation/config/settings.json"
@@ -14,6 +15,17 @@ def load_security_settings() -> dict:
     return config["security"]
 
 
+def is_link(path: Path) -> bool:
+    """Reject symlinks and Windows junctions across supported Python versions."""
+    if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+        return True
+    try:
+        attributes = getattr(path.lstat(), "st_file_attributes", 0)
+    except FileNotFoundError:
+        return False
+    return bool(attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+
 def validate_file_path(relative_path: str) -> Path:
     """Validate a proposed project file location."""
     if not isinstance(relative_path, str):
@@ -22,19 +34,23 @@ def validate_file_path(relative_path: str) -> Path:
     if not relative_path.strip():
         raise ValueError("File path cannot be empty.")
 
-    path = Path(relative_path)
-
-    if path.is_absolute() or path.drive or path.anchor:
+    # Interpret Windows syntax consistently even on POSIX CI.
+    windows_path = PureWindowsPath(relative_path)
+    if windows_path.drive or windows_path.anchor:
         raise ValueError("Absolute paths are prohibited.")
 
-    if ".." in path.parts:
-        raise ValueError("Parent directory traversal is prohibited.")
-
-    if any(":" in part for part in path.parts):
-        raise ValueError("Invalid path component.")
-
-    if os.path.isreserved(path):
-        raise ValueError("Reserved filenames are prohibited.")
+    parts = relative_path.replace(chr(92), "/").split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        raise ValueError("Empty or traversal path components are prohibited.")
+    for part in parts:
+        if any(c in '<>:"|?*' or ord(c) < 32 for c in part):
+            raise ValueError("Invalid path component.")
+        if part.endswith((" ", ".")) or re.fullmatch(
+            r"(?i:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])",
+            part.split(".")[0].rstrip(" "),
+        ):
+            raise ValueError("Reserved filenames are prohibited.")
+    path = Path(*parts)
 
     settings = load_security_settings()
 
@@ -43,7 +59,7 @@ def validate_file_path(relative_path: str) -> Path:
     for part in path.parts:
         candidate = candidate / part
 
-        if candidate.is_symlink() or candidate.is_junction():
+        if is_link(candidate):
             raise ValueError("Linked paths are prohibited.")
 
     target = candidate.resolve()

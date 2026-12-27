@@ -62,5 +62,7 @@ Derived from the ASTRA-X scientific software project
 
 developed for COSMOTHON Junior 2026.
 
+## Development automation
 
-
+See [local automation instructions](docs/automation.md) for reviewed changes,
+verification, backup and rollback.

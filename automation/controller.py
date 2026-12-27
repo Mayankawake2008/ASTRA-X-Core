@@ -4,6 +4,7 @@ import argparse
 import json
 from datetime import UTC, datetime
 
+from automation.engines.change_manager import apply_changes, plan_changes
 from automation.engines.command_runner import run_approved_command
 from automation.engines.file_manager import preview_file_operation
 from automation.engines.instruction_processor import (
@@ -19,6 +20,7 @@ def preview_instruction(filename: str) -> dict:
     instruction = load_instruction(filename)
     summary = instruction_summary(instruction)
 
+    plan = plan_changes(instruction)
     operations = []
 
     for operation in instruction["operations"]:
@@ -43,6 +45,7 @@ def preview_instruction(filename: str) -> dict:
         "instruction": summary,
         "operations": operations,
         "mode": "PREVIEW",
+        **plan,
         "executed": False,
     }
 
@@ -51,8 +54,9 @@ def execute_instruction(
     filename: str,
     *,
     approved: bool = False,
+    approval_digest: str | None = None,
 ) -> dict:
-    """Execute reviewed verification-only instructions."""
+    """Execute reviewed verification or a review-bound change batch."""
 
     if approved is not True:
         raise PermissionError("Explicit execution approval is required.")
@@ -69,7 +73,14 @@ def execute_instruction(
         }
         for operation in instruction["operations"]
     ):
-        raise PermissionError("File modifications are not enabled yet.")
+        changes = apply_changes(instruction, approval_digest=approval_digest)
+        report = {
+            "task_id": instruction["task_id"],
+            "description": instruction["description"],
+            **changes,
+        }
+        saved = save_report(report)
+        return {**changes, "task_id": instruction["task_id"], "report": saved}
 
     started_at = datetime.now(UTC).isoformat()
     results = []
@@ -129,6 +140,7 @@ def main() -> int:
         help="Approve reviewed verification commands.",
     )
 
+    parser.add_argument("--digest", help="SHA-256 digest from change preview.")
     args = parser.parse_args()
 
     try:
@@ -138,11 +150,12 @@ def main() -> int:
             result = execute_instruction(
                 args.filename,
                 approved=args.approve,
+                approval_digest=args.digest,
             )
 
         print(json.dumps(result, indent=4))
 
-        if result.get("overall_status") == "FAIL":
+        if result.get("overall_status", "PASS") != "PASS":
             return 1
 
         return 0

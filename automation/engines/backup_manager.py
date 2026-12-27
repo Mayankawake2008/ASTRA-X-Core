@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from automation.engines.file_manager import (
     PROJECT_ROOT,
+    is_link,
     validate_file_path,
 )
 
@@ -80,7 +81,7 @@ def verify_backup(backup_id: str) -> dict:
 
     backup_dir = BACKUP_ROOT / backup_id
 
-    if backup_dir.is_symlink() or backup_dir.is_junction():
+    if is_link(backup_dir):
         raise ValueError("Linked backup directories are prohibited.")
 
     manifest = json.loads((backup_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -105,7 +106,7 @@ def verify_backup(backup_id: str) -> dict:
 
         path = backup_dir / expected_name
 
-        if path.is_symlink() or not path.is_file():
+        if is_link(path) or not path.is_file():
             raise ValueError("Invalid backup file.")
 
         data = path.read_bytes()

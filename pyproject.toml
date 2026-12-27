@@ -49,7 +49,7 @@ dev = [
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "automation/tests"]
 addopts = "-ra"
 
 [tool.ruff]

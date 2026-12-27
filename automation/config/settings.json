@@ -1,7 +1,7 @@
 
 {
     "automation_name": "ASTRA-X Core Automation",
-    "automation_version": "1.0.0",
+    "automation_version": "1.1.0",
     "project_name": "ASTRA-X Core",
     "project_root": ".",
     "security": {
