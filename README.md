@@ -66,7 +66,8 @@ Use a virtual environment for development. On Windows, activate it with
 `.venv\Scripts\activate`; on macOS/Linux use `source .venv/bin/activate`
 after creating it with `python -m venv .venv`.
 
-Version 0.1.0 is published on PyPI and GitHub Releases.
+Version 0.1.0 is published on PyPI and GitHub Releases. The main branch
+may contain unreleased changes; see [the changelog](CHANGELOG.md).
 
 ## Documentation
 
@@ -116,7 +117,7 @@ it is not a calibrated confidence interval for the true stellar distance.
 
 ## Scientific examples
 
-ASTRA-X Core provides seven standalone educational examples covering
+ASTRA-X Core provides eight standalone educational examples covering
 astronomy, scientific computing, numerical verification and reproducibility.
 
 | Example | Scientific functionality |
@@ -128,6 +129,7 @@ astronomy, scientific computing, numerical verification and reproducibility.
 | [Analytical validation](examples/validation_demo.py) | Numerical tolerances and analytical benchmarks |
 | [Scientific references](examples/references_demo.py) | Scientific reference management and citation formatting |
 | [Evidence assessment](examples/evidence_demo.py) | Evidence and documentation assessment |
+| [Reproducible workflow](examples/reproducible_workflow.py) | Seeded photometry, quality checks, convergence and CSV round-trip |
 
 Run the examples from the repository root after installing the package:
 
@@ -139,6 +141,7 @@ python examples/statistics_demo.py
 python examples/validation_demo.py
 python examples/references_demo.py
 python examples/evidence_demo.py
+python examples/reproducible_workflow.py
 ```
 
 The scientific reference example requires the repository's
@@ -181,7 +184,9 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md), the
 [scientific methodology](docs/scientific_methodology.md) and
 [code of conduct](CODE_OF_CONDUCT.md). Report reproducible problems or
 propose changes with clear units, examples and test cases.
-See [SECURITY.md](SECURITY.md) for reporting security issues.
+See the [development roadmap](docs/roadmap.md) for focused contribution
+opportunities and [GitHub Discussions](https://github.com/Mayankawake2008/ASTRA-X-Core/discussions)
+for proposals. See [SECURITY.md](SECURITY.md) for reporting security issues.
 
 ## License and citation
 

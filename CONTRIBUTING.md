@@ -26,6 +26,16 @@ code or unlicensed source material. All contributions must be compatible
 with the repository's license; submit only material you are authorized to
 license.
 
+## Finding a first contribution
+
+Start with the [development roadmap](docs/roadmap.md). A small,
+reproducible regression test, a corrected example or a documented
+comparison against an independent reference can be valuable. Check the
+existing issues or [discussions](https://github.com/Mayankawake2008/ASTRA-X-Core/discussions)
+before starting a larger change. For scientific comparisons, use the
+scientific review issue template and report source versions, units,
+assumptions and a justified tolerance.
+
 ## Reporting bugs
 
 Include the Python version, operating system, package version or commit,

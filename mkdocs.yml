@@ -67,6 +67,7 @@ nav:
   - Development:
       - Automation: automation.md
       - Contributing: contributing.md
+      - Roadmap: roadmap.md
   - Project Information:
       - Citation and License: citation.md
       - Release History: changelog.md

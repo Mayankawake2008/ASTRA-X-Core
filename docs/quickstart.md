@@ -49,7 +49,7 @@ for the true stellar distance.
 
 ## Standalone scientific examples
 
-ASTRA-X Core provides seven runnable Python examples for educational
+ASTRA-X Core provides eight runnable Python examples for educational
 astronomy, scientific computing and reproducible numerical analysis.
 
 ### Available examples
@@ -63,6 +63,7 @@ astronomy, scientific computing and reproducible numerical analysis.
 | Analytical validation | Numerical tolerances and analytical benchmarks |
 | Scientific references | Reference catalogue and citation formatting |
 | Evidence assessment | Documentation completeness and weighted evidence rubric |
+| Reproducible workflow | Seeded photometry, quality checks, convergence and CSV round-trip |
 
 ### Running the examples
 
@@ -77,6 +78,7 @@ python examples/statistics_demo.py
 python examples/validation_demo.py
 python examples/references_demo.py
 python examples/evidence_demo.py
+python examples/reproducible_workflow.py
 ```
 
 The scientific reference example requires the repository's reference
@@ -93,6 +95,15 @@ catalogue at `docs/scientific_references.json`.
 | Analytical validation | 28 analytical benchmarks passed |
 | Scientific references | 19 registered scientific references |
 | Evidence assessment | Hypothetical weighted score of 69.50/100 |
+| Reproducible workflow | 100 synthetic observations survive a CSV round-trip |
+
+### Reproducibility checklist
+
+The reproducible workflow prints a JSON report recording the package version,
+Python version, seed, measurement assumptions, quality flags and convergence
+checkpoints. It writes CSV to a temporary directory and verifies a round-trip
+before removing the temporary files. Keep the seed and input parameters
+when comparing results; exact draws may differ across Python versions.
 
 ### Scientific limitations
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Improve floating-point robustness in the median and RMSE, and reject
+  non-finite residuals, data ranges and outlier results.
+- Add focused numerical regressions and a reproducible synthetic
+  photometry workflow with a temporary CSV round-trip.
+- Add package project URLs, include documentation build files in source
+  distributions, and verify freshly installed wheels in CI.
+- Add a development roadmap and scientific-review issue template.
+- Integrate the seven earlier educational examples and the documentation
+  website on the main branch.
+
+These changes have not been published as a new PyPI or GitHub release.
+
 ## 0.1.0 - 2026-12-28 - Initial pre-alpha release
 
 - Added the scientific constants, unit conversion, astronomy, statistics,

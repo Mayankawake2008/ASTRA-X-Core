@@ -64,6 +64,8 @@ def detect_iqr_outliers(
 
     lower = q1 - multiplier * iqr
     upper = q3 + multiplier * iqr
+    if not all(math.isfinite(value) for value in (iqr, lower, upper)):
+        raise OverflowError("Non-finite IQR or outlier bounds.")
 
     indices = [
         index for index, value in enumerate(values) if value < lower or value > upper
@@ -102,6 +104,8 @@ def detect_zscore_outliers(
     else:
         zscores = [(value - average) / std for value in values]
 
+    if not all(math.isfinite(score) for score in zscores):
+        raise OverflowError("Non-finite Z-score.")
     indices = [index for index, score in enumerate(zscores) if abs(score) > threshold]
 
     return {

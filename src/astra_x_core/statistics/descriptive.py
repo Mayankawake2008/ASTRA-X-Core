@@ -34,7 +34,15 @@ def mean(data: Iterable[Real]) -> float:
 
 def median(data: Iterable[Real]) -> float:
     """Calculate the median."""
-    return statistics.median(_validate_data(data))
+    values = _validate_data(data)
+    result = statistics.median(values)
+    if math.isfinite(result):
+        return result
+
+    # The middle pair can have a representable average even when its sum overflows.
+    values.sort()
+    middle = len(values) // 2
+    return values[middle - 1] / 2 + values[middle] / 2
 
 
 def variance(
@@ -101,14 +109,16 @@ def summarize(data: Iterable[Real]) -> dict:
     """Return descriptive statistics for a dataset."""
     values = _validate_data(data)
     count = len(values)
-
+    value_range = max(values) - min(values)
+    if not math.isfinite(value_range):
+        raise OverflowError("Non-finite data range.")
     return {
         "count": count,
         "minimum": min(values),
         "maximum": max(values),
         "mean": statistics.mean(values),
-        "median": statistics.median(values),
-        "range": max(values) - min(values),
+        "median": median(values),
+        "range": value_range,
         "population_variance": statistics.pvariance(values),
         "population_std": statistics.pstdev(values),
         "sample_variance": (statistics.variance(values) if count > 1 else None),

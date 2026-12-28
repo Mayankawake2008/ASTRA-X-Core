@@ -40,6 +40,7 @@ jobs:
           python examples/validation_demo.py
           python examples/references_demo.py
           python examples/evidence_demo.py
+          python examples/reproducible_workflow.py
           python -c "from astra_x_core.references import ReferenceRegistry; assert len(ReferenceRegistry.from_json('docs/scientific_references.json')) >= 19"
 
   package:
@@ -54,4 +55,6 @@ jobs:
       - name: Build and check distributions
         run: |
           python -m build
-          python -m twine check dist/*
+          python -m twine check --strict dist/*
+      - name: Verify source and installed wheel
+        run: python tests/package_smoke.py dist

@@ -11,6 +11,12 @@ are welcome.
 - Add appropriate regression tests.
 - Respect the project code of conduct.
 
+## Choose a focused contribution
+
+- Review the [development roadmap](roadmap.md) for reproducible starter tasks.
+- For scientific comparisons, use the scientific review issue template.
+- Discuss substantial changes before implementing them.
+
 ## Project policies
 
 - [Contribution guidelines](https://github.com/Mayankawake2008/ASTRA-X-Core/blob/main/CONTRIBUTING.md)

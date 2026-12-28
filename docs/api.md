@@ -41,7 +41,11 @@ assert mean_absolute_error([1, 2], [2, 3]) == 1
 
 Sample variance and standard deviation use the sample convention by default.
 Percentiles use linear interpolation. Datasets must contain finite real
-numbers; boolean values are not accepted as measurements.
+numbers; boolean values are not accepted as measurements. The unreleased
+main-branch improvements scale RMSE before squaring, avoid overflowing
+the median's middle-pair average, and reject non-finite residuals, data
+ranges and outlier bounds or scores. Extreme inputs can still exceed the
+floating-point range; full-range numerical robustness is not claimed.
 
 ## Uncertainty
 

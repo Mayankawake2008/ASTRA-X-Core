@@ -30,6 +30,23 @@ python -m ruff check src tests automation examples
 The repository configures verification across Windows and Ubuntu
 with Python 3.11, 3.12, 3.13 and 3.14.
 
+## Source and wheel verification on the main branch
+
+From a clean checkout with development dependencies installed, use a fresh
+output directory (the checks expect one wheel and one source archive):
+
+```console
+python -m build --outdir dist/review
+python -m twine check --strict dist/review/*
+python tests/package_smoke.py dist/review
+```
+
+The smoke check inspects source archive contents and installs the wheel
+without dependencies in a temporary isolated environment. It checks public
+module imports, metadata, dependency integrity and analytical benchmarks.
+CI also runs the reproducible photometry example. These checks do not
+publish a package or modify an existing release.
+
 ## Distribution verification
 
 The initial wheel and source distribution were published on PyPI,

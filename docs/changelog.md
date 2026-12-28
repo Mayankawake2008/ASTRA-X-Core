@@ -1,5 +1,17 @@
 # Release History
 
+## Unreleased main-branch improvements
+
+- Numerical edge-case fixes and regression tests.
+- Reproducible synthetic photometry workflow.
+- Project metadata and isolated distribution verification.
+- Contributor roadmap and scientific review reporting.
+- Expanded examples and the documentation website.
+
+These changes are not a new release. See the
+[repository changelog](https://github.com/Mayankawake2008/ASTRA-X-Core/blob/main/CHANGELOG.md)
+for the full source history.
+
 ## Version 0.1.0
 
 Released on 28 December 2026 as an initial pre-alpha release.

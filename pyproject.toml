@@ -33,6 +33,13 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://mayankawake2008.github.io/ASTRA-X-Core/"
+Documentation = "https://mayankawake2008.github.io/ASTRA-X-Core/"
+Repository = "https://github.com/Mayankawake2008/ASTRA-X-Core"
+Issues = "https://github.com/Mayankawake2008/ASTRA-X-Core/issues"
+Changelog = "https://github.com/Mayankawake2008/ASTRA-X-Core/releases"
+
 [project.optional-dependencies]
 science = [
     "numpy",

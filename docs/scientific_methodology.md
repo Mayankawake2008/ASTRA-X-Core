@@ -103,6 +103,15 @@ MAE, MSE and RMSE describe paired residuals; Pearson correlation describes
 linear association, not causation. Correlation is undefined for fewer than
 two observations or a constant variable.
 
+In the unreleased main branch, RMSE scales the finite absolute residuals
+by their maximum before squaring and rescales the root. This avoids
+unnecessary squaring overflow or underflow when the root is representable.
+The median avoids overflow in a representable even-sample midpoint.
+Non-finite residuals, data ranges, IQR bounds and Z-scores are rejected.
+These are floating-point robustness improvements, not new scientific models.
+Some other extreme inputs (including unrepresentable variances or MSE)
+may still fail; arbitrary-precision arithmetic is not provided.
+
 For calculated value x and reference r, absolute error is |x-r|. Relative
 error is |x-r|/|r| when r is nonzero; percentage error is 100 times relative
 error. The numerical comparison passes when

@@ -1,0 +1,32 @@
+name: Scientific review or comparison
+description: Propose an independently reproducible numerical or scientific check.
+title: "[Scientific review]: "
+body:
+  - type: textarea
+    id: calculation
+    attributes:
+      label: Calculation and scope
+      description: Identify the function, inputs, units, assumptions and limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Independent reference or method
+      description: Give a source edition, equation, DOI or documented reference implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Reproduction and expected comparison
+      description: Include runnable steps, reference result, observed result and justified tolerance.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and uncertainty
+      description: Include Python version, package version or commit, and relevant uncertainty.
+    validations:
+      required: true
