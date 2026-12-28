@@ -65,7 +65,8 @@ Version 0.1.0 is published on PyPI and GitHub Releases.
 The documentation includes installation instructions, API examples,
 scientific methodology, validation results and contribution guidelines.
 
-Start with the [documentation index](docs/index.md).
+- [Official documentation website](https://mayankawake2008.github.io/ASTRA-X-Core/)
+- [Documentation source index](docs/index.md)
 
 To build the documentation locally:
 
