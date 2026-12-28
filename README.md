@@ -1,5 +1,13 @@
 # ASTRA-X Core
 
+[![CI](https://github.com/Mayankawake2008/ASTRA-X-Core/actions/workflows/ci.yml/badge.svg)](https://github.com/Mayankawake2008/ASTRA-X-Core/actions/workflows/ci.yml)
+[![Documentation](https://github.com/Mayankawake2008/ASTRA-X-Core/actions/workflows/docs.yml/badge.svg)](https://mayankawake2008.github.io/ASTRA-X-Core/)
+[![PyPI](https://img.shields.io/pypi/v/astra-x-core)](https://pypi.org/project/astra-x-core/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://pypi.org/project/astra-x-core/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Development Status](https://img.shields.io/badge/status-pre--alpha-orange)](https://github.com/Mayankawake2008/ASTRA-X-Core/releases)
+[![Documentation Website](https://img.shields.io/badge/docs-online-blue)](https://mayankawake2008.github.io/ASTRA-X-Core/)
+
 A lightweight Python toolkit for educational astronomy, exploratory scientific
 computing and reproducible numerical analysis.
 
