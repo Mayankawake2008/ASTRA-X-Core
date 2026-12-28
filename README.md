@@ -25,7 +25,7 @@ independently peer-reviewed, mission-planning software, or flight-certified.
 | Module | Functionality |
 |---|---|
 | Constants | Physical constants and astronomical distance conventions |
-| Units | Dimension-checked scalar conversion between 30 supported symbols |
+| Units | Dimension-checked scalar conversion between 31 supported symbols |
 | Astronomy | Parallax, magnitude, blackbody luminosity and irradiance |
 | Statistics | Descriptive statistics, percentiles, residuals and correlation |
 | Uncertainty | Seeded probability sampling and educational parallax propagation |
@@ -114,15 +114,41 @@ print(result["lower_distance_pc"], result["upper_distance_pc"])
 The interval describes the finite simulated draws under a simplified model;
 it is not a calibrated confidence interval for the true stellar distance.
 
+## Scientific examples
+
+ASTRA-X Core provides seven standalone educational examples covering
+astronomy, scientific computing, numerical verification and reproducibility.
+
+| Example | Scientific functionality |
+|---|---|
+| [Stellar astronomy](examples/stellar_demo.py) | Stellar distance, radiation and uncertainty |
+| [Data quality](examples/data_quality_demo.py) | Synthetic datasets and outlier detection |
+| [Unit conversion](examples/unit_conversion_demo.py) | Physical and astronomical unit conversion |
+| [Statistics](examples/statistics_demo.py) | Descriptive statistics and error metrics |
+| [Analytical validation](examples/validation_demo.py) | Numerical tolerances and analytical benchmarks |
+| [Scientific references](examples/references_demo.py) | Scientific reference management and citation formatting |
+| [Evidence assessment](examples/evidence_demo.py) | Evidence and documentation assessment |
+
 Run the examples from the repository root after installing the package:
 
 ```console
 python examples/stellar_demo.py
 python examples/data_quality_demo.py
+python examples/unit_conversion_demo.py
+python examples/statistics_demo.py
+python examples/validation_demo.py
+python examples/references_demo.py
+python examples/evidence_demo.py
 ```
 
-## Scientific methodology
+The scientific reference example requires the repository's
+[reference catalogue](docs/scientific_references.json).
 
+All examples are intended for educational and exploratory scientific
+computing. Successful execution does not establish independent
+scientific validation or operational suitability.
+
+## Scientific methodology
 See [scientific methodology](docs/scientific_methodology.md) for equations,
 units, source mapping and limitations, and
 [scientific references](docs/scientific_references.json) for the

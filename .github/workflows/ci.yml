@@ -35,7 +35,13 @@ jobs:
           python -m ruff format --check examples
           python examples/stellar_demo.py
           python examples/data_quality_demo.py
+          python examples/unit_conversion_demo.py
+          python examples/statistics_demo.py
+          python examples/validation_demo.py
+          python examples/references_demo.py
+          python examples/evidence_demo.py
           python -c "from astra_x_core.references import ReferenceRegistry; assert len(ReferenceRegistry.from_json('docs/scientific_references.json')) >= 19"
+
   package:
     runs-on: ubuntu-latest
     steps:
