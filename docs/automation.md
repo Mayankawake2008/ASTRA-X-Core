@@ -10,7 +10,7 @@ python -m automation.controller execute verification_001.json --approve
 
 The committed verification fixture is used when there is no local instruction
 with that name. Tests, lint, formatting, analytical benchmarks and coverage
-measurement run automatically. Coverage is measured, not yet enforced at 95%.
+measurement run automatically. The local automation controller measures coverage but does not enforce the 95% threshold. GitHub CI separately enforces a minimum 95% scientific package coverage threshold.
 
 ## Apply a reviewed change instruction
 
@@ -64,4 +64,4 @@ New-file atomic installation uses hard links on the local filesystem
 (NTFS and typical Linux filesystems support this). No automatic commits,
 pushes, releases, or package installation are performed. Existing user files
 are never deleted by an instruction; rollback may remove only its own new
-files. The 95% coverage value is an aspirational configuration target.
+files. The local controller's 95% coverage value is a configuration target. GitHub CI separately enforces its 95% minimum.

@@ -1,0 +1,79 @@
+site_name: ASTRA-X Core
+site_description: Educational astronomy and reproducible scientific computing in Python
+site_author: Mayank Awake
+site_url: https://mayankawake2008.github.io/ASTRA-X-Core/
+
+repo_name: Mayankawake2008/ASTRA-X-Core
+repo_url: https://github.com/Mayankawake2008/ASTRA-X-Core
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 Mayank Awake | MIT License
+
+theme:
+  name: material
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/telescope
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: installation.md
+      - Quick Start: quickstart.md
+  - Scientific Documentation:
+      - API Reference: api.md
+      - Scientific Methodology: scientific_methodology.md
+      - Testing and Validation: validation.md
+      - Scientific References: references.md
+  - Development:
+      - Automation: automation.md
+      - Contributing: contributing.md
+  - Project Information:
+      - Citation and License: citation.md
+      - Release History: changelog.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Mayankawake2008/ASTRA-X-Core
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/astra-x-core/

@@ -26,7 +26,18 @@ independently peer-reviewed, mission-planning software, or flight-certified.
 | Datasets | Documented synthetic observations and CSV export |
 | Evidence and references | Subjective documentation rubric and reference metadata |
 
-## Install from source
+## Installation
+
+Install the published package from PyPI:
+
+```console
+python -m pip install astra-x-core==0.1.0
+```
+
+- [PyPI package](https://pypi.org/project/astra-x-core/)
+- [GitHub release v0.1.0](https://github.com/Mayankawake2008/ASTRA-X-Core/releases/tag/v0.1.0)
+
+### Install from source
 
 Python 3.11 or later is required. The core package uses the Python standard
 library and has no mandatory third-party runtime dependencies.
@@ -47,7 +58,27 @@ Use a virtual environment for development. On Windows, activate it with
 `.venv\Scripts\activate`; on macOS/Linux use `source .venv/bin/activate`
 after creating it with `python -m venv .venv`.
 
-The package is not assumed to be published on PyPI.
+Version 0.1.0 is published on PyPI and GitHub Releases.
+
+## Documentation
+
+The documentation includes installation instructions, API examples,
+scientific methodology, validation results and contribution guidelines.
+
+Start with the [documentation index](docs/index.md).
+
+To build the documentation locally:
+
+```console
+python -m pip install -r requirements-docs.txt
+zensical build --config-file mkdocs.yml --strict
+```
+
+To preview the documentation locally:
+
+```console
+zensical serve --config-file mkdocs.yml
+```
 
 ## Quick start
 

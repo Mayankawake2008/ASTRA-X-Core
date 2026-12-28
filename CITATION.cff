@@ -6,4 +6,7 @@ authors:
   - family-names: Awake
     given-names: Mayank
 version: 0.1.0
+date-released: 2026-12-28
+repository-code: "https://github.com/Mayankawake2008/ASTRA-X-Core"
+url: "https://pypi.org/project/astra-x-core/"
 license: MIT
